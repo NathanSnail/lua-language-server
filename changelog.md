@@ -4,6 +4,20 @@
 * `FIX` Field completion for table literals annotated with an instantiated generic type (e.g. `---@type Range<number>`) now suggests the generic class fields.
 * `FEAT` Operators can have generic parameters through `---@operator add<T>(List<T>): T`.
 * `FIX` Generic classes with generic methods now have correct type inference.
+* `NEW` Narrow overload candidates by the types of the preceding arguments, for completion and `param-type-mismatch`
+  ```lua
+  ---@class A.Component
+  ---@class B.Component
+
+  ---@overload fun(c: A.Component, field: "hp"|"max_hp")
+  ---@overload fun(c: B.Component, field: "mana"|"cooldown")
+  local function setValue(...) end
+
+  ---@type A.Component
+  local a
+
+  setValue(a, "mana") --> now warns (`param-type-mismatch`); completion inside the quotes only suggests "hp" and "max_hp"
+  ```
 <!-- Add all new changes here. They will be moved under a version at release -->
 
 ## 3.19.2
