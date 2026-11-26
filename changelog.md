@@ -19,8 +19,9 @@
   setValue(a, "mana") --> now warns (`param-type-mismatch`); completion inside the quotes only suggests "hp" and "max_hp"
   ```
 * `NEW` diagnostic: `no-unknown-operations`
-<!-- Add all new changes here. They will be moved under a version at release -->
+* `NEW` diagnostic: `missing-export-doc`
 * `NEW` diagnostic: `missing-local-doc`
+<!-- Add all new changes here. They will be moved under a version at release -->
 
 ## 3.19.2
 `2026-10-13`

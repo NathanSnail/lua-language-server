@@ -108,6 +108,7 @@ m.register {
     'missing-global-doc',
     'missing-local-doc',
     'missing-local-export-doc',
+    'missing-export-doc',
 } {
     group    = 'luadoc',
     severity = 'Warning',
