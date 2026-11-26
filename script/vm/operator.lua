@@ -1,15 +1,15 @@
 ---@class vm
-local vm     = require 'vm.vm'
-local util   = require 'utility'
-local guide  = require 'parser.guide'
-local config = require 'config'
+local vm         = require 'vm.vm'
+local util       = require 'utility'
+local guide      = require 'parser.guide'
+local config     = require 'config'
 
-vm.UNARY_OP  = {
+vm.UNARY_OP      = {
     'unm',
     'bnot',
     'len',
 }
-vm.BINARY_OP = {
+vm.BINARY_OP     = {
     'add',
     'sub',
     'mul',
@@ -24,17 +24,17 @@ vm.BINARY_OP = {
     'shr',
     'concat',
 }
-vm.OTHER_OP = {
+vm.OTHER_OP      = {
     'call',
 }
 
-local unaryMap = {
+local unaryMap   = {
     ['-'] = 'unm',
     ['~'] = 'bnot',
     ['#'] = 'len',
 }
 
-local binaryMap = {
+local binaryMap  = {
     ['+']  = 'add',
     ['-']  = 'sub',
     ['*']  = 'mul',
@@ -51,7 +51,7 @@ local binaryMap = {
     ['..'] = 'concat',
 }
 
-local otherMap = {
+local otherMap   = {
     ['()'] = 'call',
 }
 
@@ -154,6 +154,47 @@ local function checkOperators(operators, op, value, result, uri, classGlobal, si
         ::CONTINUE::
     end
     return result
+end
+
+---@param op string
+---@param node vm.node
+---@param uri string
+---@return parser.object[]
+function vm.getOperators(op, node, uri)
+    ---@type parser.object[]
+    local operators = {}
+    for c in node:eachObject() do
+        if c.type == 'string'
+        or c.type == 'doc.type.string' then
+            c = vm.declareGlobal('type', 'string')
+        end
+        if c.type == 'global' and c.cate == 'type' then
+            ---@cast c vm.global
+            for _, set in ipairs(c:getSets(uri)) do
+                if set.operators and #set.operators > 0 then
+                    for _, operator in ipairs(set.operators) do
+                        if operator.op[1] == op then
+                            table.insert(operators, operator)
+                        end
+                    end
+                end
+            end
+        elseif c.type == 'doc.type.sign' and c.node and c.node[1] then
+            local classGlobal = vm.getGlobal('type', c.node[1])
+            if classGlobal then
+                for _, set in ipairs(classGlobal:getSets(uri)) do
+                    if set.operators and #set.operators > 0 then
+                        for _, operator in ipairs(set.operators) do
+                            if operator.op[1] == op then
+                                table.insert(operators, operator)
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+    return operators
 end
 
 ---@param op string
@@ -357,12 +398,12 @@ vm.binarySwitch = util.switch()
         local op = source.op.type
         if a and b then
             local result = op == '<<' and a << b
-                        or op == '>>' and a >> b
-                        -- LuaJIT 算术右移：Lua 5.3+ 的 >> 即算术右移
-                        or op == '~>>' and a >> b
-                        or op == '&'  and a &  b
-                        or op == '|'  and a |  b
-                        or op == '~'  and a ~  b
+                or op == '>>' and a >> b
+                -- LuaJIT 算术右移：Lua 5.3+ 的 >> 即算术右移
+                or op == '~>>' and a >> b
+                or op == '&' and a & b
+                or op == '|' and a |  b
+                or op == '~' and a ~ b
             ---@diagnostic disable-next-line: missing-fields
             vm.setNode(source, {
                 type   = 'integer',
@@ -400,18 +441,18 @@ vm.binarySwitch = util.switch()
         local b = vm.getNumber(source[2])
         local op = source.op.type
         local zero = b == 0
-                and (  op == '%'
-                    or op == '/'
-                    or op == '//'
-                )
+            and (op == '%'
+                or op == '/'
+                or op == '//'
+            )
         if a and b and not zero then
-            local result = op == '+'  and a +  b
-                        or op == '-'  and a -  b
-                        or op == '*'  and a *  b
-                        or op == '/'  and a /  b
-                        or op == '%'  and a %  b
-                        or op == '//' and a // b
-                        or op == '^'  and a ^  b
+            local result = op == '+' and a + b
+                or op == '-' and a - b
+                or op == '*' and a * b
+                or op == '/' and a / b
+                or op == '%' and a % b
+                or op == '//' and a // b
+                or op == '^' and a ^ b
             ---@diagnostic disable-next-line: missing-fields
             vm.setNode(source, {
                 type   = (op == '//' or math.type(result) == 'integer') and 'integer' or 'number',
@@ -472,10 +513,10 @@ vm.binarySwitch = util.switch()
     end)
     : case '..'
     : call(function (source)
-        local a =  vm.getString(source[1])
-                or vm.getNumber(source[1])
-        local b =  vm.getString(source[2])
-                or vm.getNumber(source[2])
+        local a = vm.getString(source[1])
+            or vm.getNumber(source[1])
+        local b = vm.getString(source[2])
+            or vm.getNumber(source[2])
         if a and b then
             if type(a) == 'number' or type(b) == 'number' then
                 local uri     = guide.getUri(source)
@@ -507,13 +548,13 @@ vm.binarySwitch = util.switch()
             local uri, infer1, infer2 = getOperandInfers(source)
             if  (
                 infer1:hasType(uri, 'integer')
-            or  infer1:hasType(uri, 'number')
-            or  infer1:hasType(uri, 'string')
+                or infer1:hasType(uri, 'number')
+                or infer1:hasType(uri, 'string')
             )
             and (
                 infer2:hasType(uri, 'integer')
-            or  infer2:hasType(uri, 'number')
-            or  infer2:hasType(uri, 'string')
+                or infer2:hasType(uri, 'number')
+                or infer2:hasType(uri, 'string')
             ) then
                 vm.setNode(source, vm.declareGlobal('type', 'string'))
                 return
@@ -536,17 +577,17 @@ vm.binarySwitch = util.switch()
         local b = vm.getNumber(source[2])
         if a and b then
             local op = source.op.type
-            local result = op == '>'  and a >  b
-                        or op == '<'  and a <  b
-                        or op == '>=' and a >= b
-                        or op == '<=' and a <= b
+            local result = op == '>' and a > b
+                or op == '<' and a < b
+                or op == '>=' and a >= b
+                or op == '<=' and a <= b
             ---@diagnostic disable-next-line: missing-fields
             vm.setNode(source, {
                 type   = 'boolean',
                 start  = source.start,
                 finish = source.finish,
                 parent = source,
-                [1]    =result,
+                [1]    = result,
             })
         else
             vm.setNode(source, vm.declareGlobal('type', 'boolean'))
