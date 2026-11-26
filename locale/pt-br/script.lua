@@ -129,6 +129,12 @@ DIAG_MISSING_GLOBAL_DOC_PARAM         =
 'Anotação @param ausente para parâmetro `{}` na função global `{}`.'
 DIAG_MISSING_GLOBAL_DOC_RETURN        =
 'Anotação @return ausente no índice `{}` na função global `{}`.'
+DIAG_MISSING_LOCAL_DOC_COMMENT        = -- TODO: need translate!
+'Missing comment for local function `{}`.'
+DIAG_MISSING_LOCAL_DOC_PARAM          = -- TODO: need translate!
+'Missing @param annotation for parameter `{}` in local function `{}`.'
+DIAG_MISSING_LOCAL_DOC_RETURN         = -- TODO: need translate!
+'Missing @return annotation at index `{}` in local function `{}`.'
 DIAG_MISSING_LOCAL_EXPORT_DOC_COMMENT =
 'Comentário ausente para função local exportada `{}`.'
 DIAG_MISSING_LOCAL_EXPORT_DOC_PARAM   =

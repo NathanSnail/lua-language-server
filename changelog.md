@@ -20,6 +20,7 @@
   ```
 * `NEW` diagnostic: `no-unknown-operations`
 <!-- Add all new changes here. They will be moved under a version at release -->
+* `NEW` diagnostic: `missing-local-doc`
 
 ## 3.19.2
 `2026-10-13`

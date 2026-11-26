@@ -388,6 +388,7 @@ Array<string>
 * ``"miss-symbol"``
 * ``"missing-fields"``: Missing fields
 * ``"missing-global-doc"``: Missing annotations for globals! Global functions must have a comment and annotations for all parameters and return values.
+* ``"missing-local-doc"``: Missing annotations for locals! Local functions must have a comment and annotations for all parameters and return values.
 * ``"missing-local-export-doc"``: Missing annotations for exported locals! Exported local functions must have a comment and annotations for all parameters and return values.
 * ``"missing-parameter"``: Enable diagnostics for function calls where the number of arguments is less than the number of annotated function parameters.
 * ``"missing-return"``: Enable diagnostics for functions with return annotations which have no return statement.
@@ -582,6 +583,7 @@ object<string, string>
     * duplicate-doc-param
     * incomplete-signature-doc
     * missing-global-doc
+    * missing-local-doc
     * missing-local-export-doc
     * undefined-doc-class
     * undefined-doc-name
@@ -711,6 +713,7 @@ object<string, string>
     * duplicate-doc-param
     * incomplete-signature-doc
     * missing-global-doc
+    * missing-local-doc
     * missing-local-export-doc
     * undefined-doc-class
     * undefined-doc-name
@@ -956,6 +959,10 @@ object<string, string>
     Missing annotations for globals! Global functions must have a comment and annotations for all parameters and return values.
     */
     "missing-global-doc": "None",
+    /*
+    Missing annotations for locals! Local functions must have a comment and annotations for all parameters and return values.
+    */
+    "missing-local-doc": "None",
     /*
     Missing annotations for exported locals! Exported local functions must have a comment and annotations for all parameters and return values.
     */
@@ -1235,6 +1242,10 @@ object<string, string>
     Missing annotations for globals! Global functions must have a comment and annotations for all parameters and return values.
     */
     "missing-global-doc": "Warning",
+    /*
+    Missing annotations for locals! Local functions must have a comment and annotations for all parameters and return values.
+    */
+    "missing-local-doc": "Warning",
     /*
     Missing annotations for exported locals! Exported local functions must have a comment and annotations for all parameters and return values.
     */
