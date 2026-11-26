@@ -2,6 +2,8 @@
 
 ## Unreleased
 * `FIX` Field completion for table literals annotated with an instantiated generic type (e.g. `---@type Range<number>`) now suggests the generic class fields.
+* `FEAT` Operators can have generic parameters through `---@operator add<T>(List<T>): T`.
+* `FIX` Generic classes with generic methods now have correct type inference.
 <!-- Add all new changes here. They will be moved under a version at release -->
 
 ## 3.19.2
