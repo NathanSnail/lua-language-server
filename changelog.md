@@ -21,6 +21,7 @@
 * `NEW` diagnostic: `no-unknown-operations`
 * `NEW` diagnostic: `missing-export-doc`
 * `NEW` diagnostic: `missing-local-doc`
+* `FIX` Generic `for` loops now infer loop variables from the result of calling a callable iterator (e.g. a class with `---@operator call(): ...`) instead of requiring an actual function.
 <!-- Add all new changes here. They will be moved under a version at release -->
 
 ## 3.19.2
